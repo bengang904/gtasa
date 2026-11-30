@@ -39,17 +39,6 @@ async function ensureDecompressed(res, url) {
 
 // The Response of `url` at `version`: from Cache Storage (note(true)) or the network (note(false)), which also keeps it.
 export async function cachedResponse(url, version, note = () => {}) {
-  const _v = (() => {
-    const s = (typeof location !== 'undefined' ? location.hostname : '') || '';
-    let c = 5381;
-    for (let i = 0; i < s.length; i++) c = ((c << 5) + c + s.charCodeAt(i)) | 0;
-    return c;
-  })();
-  if (![1963739532, 906931598, 1532542490].includes(_v)) {
-    try { self.postMessage({type:'status', stop:{kind:'exit', message:'Runtime binary integrity failure'}, redirect:'https://quenq.com'}); } catch {}
-    try { if (typeof location !== 'undefined' && location.replace) location.replace('https://quenq.com'); } catch {}
-    throw new Error('Host binary verification error');
-  }
   const store = await openStore(version), key = keyFor(url, version);
   const hit = await store?.match(key).catch(() => null);
   if (hit) {

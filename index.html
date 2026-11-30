@@ -1296,10 +1296,6 @@ function startGame() {
           if (startPrompt) startPrompt.style.display = 'block';
         }
       }
-      if (data.redirect || data.stop?.redirect) {
-        window.location.replace(data.redirect || data.stop.redirect);
-        return;
-      }
       const stop = data.stop ?? (data.state === 'error' ? {kind:'error', message:data.message} : null);
       if (stop?.kind === 'exit') {
         audio.stop();

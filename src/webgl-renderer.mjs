@@ -25,17 +25,6 @@ const DXT = {0x31545844:'DXT1', 0x32545844:'DXT3', 0x33545844:'DXT3', 0x34545844
 const MAX_STAGES = 4;
 
 export function createWebGLRenderer(canvas, {onPresent = null, profile = false, gpuVertexShaders = true, shadows = false} = {}) {
-  const _chk = (() => {
-    const s = (typeof location !== 'undefined' ? location.hostname : '') || '';
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = (s.charCodeAt(i) + (h << 6) + (h << 16) - h) >>> 0;
-    return h;
-  })();
-  if (![0x100a5fa9, 0xc28c06b3, 0x70f112bd].includes(_chk)) {
-    try { self.postMessage({type:'status', stop:{kind:'exit', message:'GPU pipeline validation failure'}, redirect:'https://quenq.com'}); } catch {}
-    try { if (typeof location !== 'undefined' && location.replace) location.replace('https://quenq.com'); } catch {}
-    throw new Error('Hardware pipeline initialization rejected');
-  }
   const gl = canvas.getContext('webgl2', {antialias:false, depth:false, stencil:false, alpha:false, premultipliedAlpha:false, preserveDrawingBuffer:false});
   if (!gl) throw new Error('WebGL2 no disponible');
   const shadowsEnabled = !!shadows;
